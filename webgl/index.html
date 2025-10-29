@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Event-driven WebGL Renderer</title>
+  <style>
+    body { margin: 0; background: #111; }
+    canvas { display: block; width: 100vw; height: 100vh; }
+    button { position: fixed; top: 20px; left: 20px; z-index: 10; }
+  </style>
+</head>
+<body>
+
+  <button id="rerender">Change Color & Redraw</button>
+  <canvas id="game"></canvas>
+
+  <!-- Vertex shader -->
+  <script type="x-shader/x-vertex" id="vertex-shader">
+    attribute vec2 a_position;
+    void main() {
+      gl_Position = vec4(a_position, 0.0, 1.0);
+    }
+  </script>
+
+  <!-- Fragment shader -->
+  <script type="x-shader/x-fragment" id="fragment-shader">
+    precision mediump float;
+    uniform vec3 u_color;
+    void main() {
+      gl_FragColor = vec4(u_color, 1.0);
+    }
+  </script>
+
+  <!-- Renderer -->
+  <script  src="./renderer.js"></script>
+
+</body>
+</html>
